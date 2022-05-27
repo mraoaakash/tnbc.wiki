@@ -17,20 +17,18 @@ The problem at hand for us was to build a pipeline that randomly selects an imag
 #### imcrop(path,size)
 This function takes a path and a size. Upon opening the image at the defined path, it splits the entire image length and breath wise into successive components. The image below illustrates the number of splits:
 
-
-![Imgcrop](https://drive.google.com/file/d/1L3mfb8UyBH-IGKtcDiXaz_waCgTbOOe_/view?usp=sharing)
-
+![imgrop-01](https://user-images.githubusercontent.com/69803820/170626312-e427bdbe-017e-4bd2-8c90-c5a4c318aa2b.png)
 
 
 #### randcrop(path, filename, size, num)
 This function is responsible to pick randomised chunks of a given image. The path of the image is fed in through the function signature and is opened using tifffile's imread function. Using a simple for loop we then cut out randomised size\*size sections of the image. We achieve randomization, or pseudo-randomization by using the randint function in the random package to generate random top-left coordinates for the chosen image. It then writes the generated with a custom name to a selected directory.
 
-![randcrop](https://drive.google.com/file/d/1HCypevGbTchjwWaK5ksXr1wcpkl2Svgu/view?usp=sharing)
-
+![randcrop-01](https://user-images.githubusercontent.com/69803820/170626293-67a985e7-0e25-4b7f-bdee-53e0304e1c38.png)
 
 
 #### randpath()
 This function is designed to chose a random file from given repository. It uses the OS package to access the repository and save the name of a random (pseudo-random) file. It then returns a tuple with a path to this file as well as the file name itself.
+
 
 #### visit(n)
 For the purposes of modularity, this function is designed to call the randpath n times and at each iteration call randcrop on the given filepath.
@@ -38,5 +36,4 @@ For the purposes of modularity, this function is designed to call the randpath n
 ### Workflow
 These functions are designed to serve as a part of the image processing pipeline where we first run visit on n images. This will generate approximately n\*500 cropped images. These images will then be fed into our desired model.
 
-![workflow](https://drive.google.com/file/d/1iF5ldRNeWRASmfd6ZiqyZbtgxz13pmcU/view?usp=sharing)
-
+![Workflow-01](https://user-images.githubusercontent.com/69803820/170626198-3ffc714e-f5c6-49a7-83f5-af35fac55d2b.png)
