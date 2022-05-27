@@ -18,14 +18,14 @@ The problem at hand for us was to build a pipeline that randomly selects an imag
 This function takes a path and a size. Upon opening the image at the defined path, it splits the entire image length and breath wise into successive components. The image below illustrates the number of splits:
 
 
-<img src=".[/tnbc/imgsplit/images/imgrop-01.png?raw=true](https://drive.google.com/file/d/1L3mfb8UyBH-IGKtcDiXaz_waCgTbOOe_/view?usp=sharing)" width="600" classsname="mx-y"/>
+![Imgcrop](https://drive.google.com/file/d/1L3mfb8UyBH-IGKtcDiXaz_waCgTbOOe_/view?usp=sharing)
 
 
 
 #### randcrop(path, filename, size, num)
 This function is responsible to pick randomised chunks of a given image. The path of the image is fed in through the function signature and is opened using tifffile's imread function. Using a simple for loop we then cut out randomised size\*size sections of the image. We achieve randomization, or pseudo-randomization by using the randint function in the random package to generate random top-left coordinates for the chosen image. It then writes the generated with a custom name to a selected directory.
 
-<img src="./tnbc/imgsplit/images/randcrop-01.png?raw=true" width="600" classsname="mx-y"/>
+![randcrop](https://drive.google.com/file/d/1HCypevGbTchjwWaK5ksXr1wcpkl2Svgu/view?usp=sharing)
 
 
 
@@ -38,5 +38,5 @@ For the purposes of modularity, this function is designed to call the randpath n
 ### Workflow
 These functions are designed to serve as a part of the image processing pipeline where we first run visit on n images. This will generate approximately n\*500 cropped images. These images will then be fed into our desired model.
 
-<img src="./tnbc/imgsplit/images/Workflow-01.png?raw=true" width="600" classsname="mx-y"/>
+![workflow](https://drive.google.com/file/d/1iF5ldRNeWRASmfd6ZiqyZbtgxz13pmcU/view?usp=sharing)
 
