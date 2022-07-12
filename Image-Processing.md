@@ -39,6 +39,11 @@ For this project, we are dealing with only .tif images. Keeping this in mind, it
 #### keyimgs(key)
 Our project, at certain instances required the used of specific images, such as those of a slined stained with HnE, Vimentin, etc. This function takes a walk through the entire directory, from the root and checks if every single file is a .tif and contains the key as mentioend by the user. The function generates a path if-and-only-if the given file is a tif and the key is a substring of the filename. The path can further be passed on to randcrop(), imgcrop(), or any other function.
 
+#### new_randcrop(file, filename, x=0)
+This function implements one of the random cropping approaches we thought about. During discussions about the aspects of our patch generation code we understood that while a certain amount of overlap is important within our sample of patches, it is also important for us to ensure that we have a series of code that has the capability to have non-overlapping cropped segments. This was achieved using the aforementioned function. This given function does precisely this where it divides a given WSI into 100 quadrants before randomly sampling a patch of a given size from a given quadrant.
+
+
+
 ### Workflow
 These functions are designed to serve as a part of the image processing pipeline where we first run visit on n images. This will generate approximately n\*500 cropped images. These images will then be fed into our desired model.
 
